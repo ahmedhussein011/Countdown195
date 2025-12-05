@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countdown to Last Exam - Batch KA195 Kasr Alainy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0c2461, #1e3799);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .header {
+            margin-bottom: 40px;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            color: #ffdd59;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .batch-name {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #4bcffa;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        
+        .subtitle {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: #c8d6e5;
+        }
+        
+        .graduation-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 15px 30px;
+            border-radius: 50px;
+            margin-top: 10px;
+            font-size: 1.2rem;
+            border: 2px solid #ffdd59;
+        }
+        
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin: 50px 0;
+        }
+        
+        .countdown-box {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            padding: 30px 20px;
+            min-width: 180px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s, background 0.3s;
+        }
+        
+        .countdown-box:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.25);
+        }
+        
+        .countdown-value {
+            font-size: 4.5rem;
+            font-weight: 700;
+            color: #ffdd59;
+            text-shadow: 0 0 15px rgba(255, 221, 89, 0.5);
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+        
+        .countdown-label {
+            font-size: 1.4rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #c8d6e5;
+        }
+        
+        .info-section {
+            margin-top: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 15px;
+            display: inline-block;
+            font-size: 1.3rem;
+            max-width: 800px;
+        }
+        
+        .info-section i {
+            color: #4bcffa;
+            margin-right: 10px;
+        }
+        
+        .graduation-info {
+            margin-top: 25px;
+            font-size: 1.4rem;
+            color: #ffdd59;
+            font-weight: bold;
+        }
+        
+        .progress-container {
+            width: 100%;
+            max-width: 800px;
+            height: 25px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            margin: 40px auto;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #0fbcf9, #ffdd59);
+            border-radius: 12px;
+            width: 0%;
+            transition: width 1s ease;
+        }
+        
+        .motivation {
+            font-size: 1.5rem;
+            font-style: italic;
+            margin-top: 40px;
+            color: #c8d6e5;
+            max-width: 800px;
+            line-height: 1.6;
+        }
+        
+        .footer {
+            margin-top: 50px;
+            color: #c8d6e5;
+            font-size: 1.1rem;
+        }
+        
+        .medical-symbol {
+            display: inline-block;
+            font-size: 1.5rem;
+            margin: 0 10px;
+            color: #ff6b6b;
+            vertical-align: middle;
+        }
+        
+        @media (max-width: 768px) {
+            .countdown-container {
+                gap: 15px;
+            }
+            
+            .countdown-box {
+                min-width: 140px;
+                padding: 20px 10px;
+            }
+            
+            .countdown-value {
+                font-size: 3.5rem;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .batch-name {
+                font-size: 1.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .countdown-box {
+                min-width: 100px;
+                padding: 15px 5px;
+            }
+            
+            .countdown-value {
+                font-size: 2.5rem;
+            }
+            
+            .countdown-label {
+                font-size: 1rem;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .batch-name {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Countdown to Graduation</h1>
+            <div class="batch-name">Batch KA195 - Kasr Alainy</div>
+            <div class="graduation-badge">
+                <i class="fas fa-graduation-cap"></i> It's getting closer
+            </div>
+        </div>
+        
+        <div class="countdown-container">
+            <div class="countdown-box">
+                <div class="countdown-value" id="days">00</div>
+                <div class="countdown-label">Days</div>
+            </div>
+            
+            <div class="countdown-box">
+                <div class="countdown-value" id="hours">00</div>
+                <div class="countdown-label">Hours</div>
+            </div>
+            
+            <div class="countdown-box">
+                <div class="countdown-value" id="minutes">00</div>
+                <div class="countdown-label">Minutes</div>
+            </div>
+            
+            <div class="countdown-box">
+                <div class="countdown-value" id="seconds">00</div>
+                <div class="countdown-label">Seconds</div>
+            </div>
+        </div>
+        
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        
+        <div class="info-section">
+            <p><i class="fas fa-university"></i> Faculty of Medicine - Kasr Alainy</p>
+            <p><i class="fas fa-calendar-check"></i> Countdown based on Cairo Timezone (GMT+2)</p>
+            <div class="graduation-info">
+                <i class="fas fa-award"></i> Every second brings you closer to your Graduation!
+            </div>
+        </div>
+        
+        <div class="motivation" id="motivation-text">
+            The journey to becoming a doctor is almost complete. Keep going strong!
+        </div>
+        
+        <div class="footer">
+        </div>
+    </div>
+
+    <script>
+        // Set the date of the last exam (January 5, 2027, 12:00 PM Cairo Time)
+        const examDate = new Date('January 5, 2027 12:00:00 GMT+02:00');
+        
+        // Get countdown elements
+        const daysElement = document.getElementById('days');
+        const hoursElement = document.getElementById('hours');
+        const minutesElement = document.getElementById('minutes');
+        const secondsElement = document.getElementById('seconds');
+        const progressBar = document.getElementById('progress-bar');
+        const motivationText = document.getElementById('motivation-text');
+        
+        // Total time from a reference point (Jan 1, 2026) to exam date
+        const referenceDate = new Date('January 1, 2026 00:00:00 GMT+02:00');
+        const totalDuration = examDate - referenceDate;
+        
+        // Motivational messages focused on graduation
+        const motivationMessages = [
+            "The journey to becoming a doctor is almost complete. Keep going strong!",
+            "Every second brings you closer to your Graduation! Stay focused!",
+            "Your Graduation is the reward for all your hard work and dedication!",
+            "The final step to Graduation is within reach. You can do this!",
+            "Remember why you started this journey. Graduation awaits!",
+            "This countdown ends with you receiving your medical degree at Graduation!",
+            "Keep pushing forward! Your Graduation day is getting closer every second!",
+            "The path to Graduation has been long, but you're almost there!",
+            "Your Graduation will be the proudest moment of your academic journey!",
+            "One last exam stands between you and your well-deserved Graduation!"
+        ];
+        
+        // Function to update the countdown
+        function updateCountdown() {
+            // Get current time in Cairo timezone
+            const now = new Date();
+            const cairoNow = new Date(now.toLocaleString("en-US", {timeZone: "Africa/Cairo"}));
+            
+            // Calculate the time difference
+            const timeDifference = examDate - cairoNow;
+            
+            // If the exam time has arrived
+            if (timeDifference <= 0) {
+                daysElement.textContent = '00';
+                hoursElement.textContent = '00';
+                minutesElement.textContent = '00';
+                secondsElement.textContent = '00';
+                progressBar.style.width = '100%';
+                motivationText.textContent = "Congratulations! You've reached your final exam! Graduation is here!";
+                return;
+            }
+            
+            // Calculate days, hours, minutes, seconds
+            const days = Math.floor(timeDifference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((timeDifference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((timeDifference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((timeDifference % (1000 * 60)) / 1000);
+            
+            // Update the countdown display
+            daysElement.textContent = days.toString().padStart(2, '0');
+            hoursElement.textContent = hours.toString().padStart(2, '0');
+            minutesElement.textContent = minutes.toString().padStart(2, '0');
+            secondsElement.textContent = seconds.toString().padStart(2, '0');
+            
+            // Update progress bar (from reference date to exam date)
+            const timeFromReference = cairoNow - referenceDate;
+            const progressPercentage = Math.min((timeFromReference / totalDuration) * 100, 100);
+            progressBar.style.width = `${progressPercentage}%`;
+            
+            // Update motivation text every 30 seconds
+            if (seconds % 30 === 0) {
+                const randomIndex = Math.floor(Math.random() * motivationMessages.length);
+                motivationText.textContent = motivationMessages[randomIndex];
+            }
+        }
+        
+        // Initialize and update every second
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+        
+        // Update motivation text immediately on load
+        const randomIndex = Math.floor(Math.random() * motivationMessages.length);
+        motivationText.textContent = motivationMessages[randomIndex];
+    </script>
+</body>
+</html>
